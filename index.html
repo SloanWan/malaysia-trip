@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="马来西亚苦旅">
+<meta name="theme-color" content="#1a1208">
+<title>马来西亚文化苦旅 · 2026年5月</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+SC:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #f4ede0;
+    --aged: #e5d8c2;
+    --accent: #b5311f;
+    --gold: #a8780a;
+    --jade: #2d6e50;
+    --muted: #7a6a52;
+    --pale: #faf5ec;
+    --hist-bg: #f0ebe0;
+    --hist-border: #c9b99a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Serif SC', serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999;
+  }
+
+  .page { max-width: 880px; margin: 0 auto; padding: 56px 40px; }
+
+  /* HEADER */
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 44px; margin-bottom: 52px; }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+  .stamp-cluster { display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; }
+  .passport-stamp {
+    width: 84px; height: 84px; border: 2.5px solid var(--accent); border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--accent); font-family: 'Space Mono', monospace;
+    font-size: 7.5px; text-align: center; line-height: 1.5; letter-spacing: 0.06em;
+    transform: rotate(-10deg); opacity: 0.7;
+  }
+  .passport-stamp .yr { font-size: 15px; font-weight: 700; display: block; }
+  .stamp-final { font-family: 'Space Mono', monospace; font-size: 7px; letter-spacing: 0.18em; color: var(--jade); border: 1px solid var(--jade); padding: 2px 7px; text-transform: uppercase; opacity: 0.75; }
+  .title-block { flex: 1; padding-right: 24px; }
+  .eyebrow { font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .subtitle { font-size: 13px; color: var(--muted); margin-top: 14px; font-weight: 300; letter-spacing: 0.1em; }
+  .header-meta { display: flex; gap: 28px; margin-top: 26px; flex-wrap: wrap; }
+  .meta-item { font-family: 'Space Mono', monospace; font-size: 9.5px; color: var(--muted); letter-spacing: 0.1em; }
+  .meta-item strong { display: block; color: var(--ink); font-size: 13px; margin-bottom: 2px; font-family: 'Noto Serif SC', serif; font-weight: 600; }
+
+  /* ROUTE BAR */
+  .route-bar {
+    background: var(--ink); color: var(--paper);
+    padding: 14px 22px; margin-bottom: 52px;
+    display: flex; align-items: center; overflow-x: auto;
+    font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.07em;
+  }
+  .rc { white-space: nowrap; padding: 0 3px; }
+  .rc.hi { color: #f0c040; }
+  .ra { color: #555; padding: 0 6px; flex-shrink: 0; }
+
+  /* CITY DIVIDERS */
+  .city-divider { display: flex; align-items: center; gap: 16px; margin: 44px 0 4px; }
+  .city-divider-line { flex: 1; height: 1px; background: var(--aged); }
+  .city-label { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 400; font-style: italic; color: var(--muted); white-space: nowrap; letter-spacing: 0.04em; }
+
+  /* DAY BLOCKS */
+  .day-block { display: grid; grid-template-columns: 76px 1fr; opacity: 0; transform: translateY(18px); animation: up 0.45s ease forwards; }
+  @keyframes up { to { opacity:1; transform:translateY(0); } }
+  .day-block:nth-child(1){animation-delay:.05s}
+  .day-block:nth-child(2){animation-delay:.10s}
+  .day-block:nth-child(3){animation-delay:.15s}
+  .day-block:nth-child(4){animation-delay:.20s}
+  .day-block:nth-child(5){animation-delay:.25s}
+  .day-block:nth-child(6){animation-delay:.30s}
+  .day-block:nth-child(7){animation-delay:.35s}
+  .day-block:nth-child(8){animation-delay:.40s}
+  .day-block:nth-child(9){animation-delay:.45s}
+
+  .day-label { padding: 26px 22px 26px 0; display: flex; flex-direction: column; align-items: flex-end; position: relative; }
+  .day-label::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 1.5px; background: var(--aged); }
+  .dn { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; line-height: 1; }
+  .dd { font-family: 'Space Mono', monospace; font-size: 8.5px; color: var(--muted); letter-spacing: 0.1em; margin-top: 5px; text-align: right; }
+  .dot { position: absolute; right: -5px; top: 32px; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); z-index: 2; }
+  .day-block.special .dot { background: var(--accent); border-color: var(--accent); }
+  .day-block.newcity .dot { background: var(--gold); border-color: var(--gold); }
+  .day-block.nature .dot { background: var(--jade); border-color: var(--jade); }
+
+  .day-content { padding: 26px 0 26px 26px; border-bottom: 1px solid var(--aged); }
+  .day-block:last-child .day-content { border-bottom: none; }
+  .day-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .day-city { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 700; }
+
+  .tag { font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; padding: 2px 7px; border: 1px solid currentColor; }
+  .t-culture { color: var(--gold); }
+  .t-transit { color: var(--muted); }
+  .t-music { color: var(--accent); }
+  .t-nature { color: var(--jade); }
+  .t-food { color: #7b3f10; }
+  .t-vinyl { color: #4a3080; }
+  .t-book { color: #1a5276; }
+  .t-jazz { color: #1a3a5c; }
+  .t-lit { color: #8B008B; }
+
+  /* ACTIVITIES */
+  .acts { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .act { display: flex; gap: 12px; align-items: flex-start; font-size: 13.5px; line-height: 1.65; }
+  .act-time { font-family: 'Space Mono', monospace; font-size: 8.5px; color: var(--muted); letter-spacing: 0.07em; padding-top: 3px; flex-shrink: 0; width: 50px; text-align: right; }
+  .act-body { flex: 1; }
+  .act-body strong { font-weight: 600; }
+  .act-body .note { display: block; font-size: 11.5px; color: var(--muted); font-weight: 300; margin-top: 1px; }
+
+  /* HISTORY CARDS */
+  .hist-card {
+    background: var(--hist-bg);
+    border-left: 3px solid var(--hist-border);
+    border-radius: 0 4px 4px 0;
+    padding: 12px 14px;
+    margin-top: 10px;
+    margin-left: 62px;
+  }
+  .hist-card-header {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 7px;
+    cursor: pointer; user-select: none;
+  }
+  .hist-icon { font-size: 13px; flex-shrink: 0; }
+  .hist-title { font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .hist-toggle { margin-left: auto; font-family: 'Space Mono', monospace; font-size: 9px; color: var(--hist-border); }
+  .hist-body { font-size: 12px; line-height: 1.75; color: #4a3c28; font-weight: 300; }
+  .hist-body p { margin-bottom: 6px; }
+  .hist-body p:last-child { margin-bottom: 0; }
+  .hist-links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .hist-link {
+    font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.08em;
+    color: var(--accent); border: 1px solid var(--accent);
+    padding: 2px 7px; text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .hist-link:hover { background: var(--accent); color: white; }
+
+  /* STRIPS */
+  .strip { margin-top: 14px; padding: 10px 14px; font-size: 11.5px; }
+  .strip-food { background: var(--aged); border-left: 3px solid var(--gold); color: var(--muted); }
+  .strip-vinyl { background: #f0ecf8; border-left: 3px solid #6a4aaa; color: #3d2570; }
+  .strip-book { background: #eaf1f8; border-left: 3px solid #1a5276; color: #1a3a5c; }
+  .strip-jazz { background: #eaf0f6; border-left: 3px solid #1a3a5c; color: #0d2035; }
+  .strip-lit { background: #f8eaf8; border-left: 3px solid #8B008B; color: #5a005a; }
+  .strip strong { font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+  .strip-food strong { color: var(--gold); }
+  .strip-vinyl strong { color: #6a4aaa; }
+  .strip-book strong { color: #1a5276; }
+  .strip-jazz strong { color: #1a3a5c; }
+  .strip-lit strong { color: #8B008B; }
+
+  /* CONCERT BANNER */
+  .concert { background: var(--ink); color: var(--paper); padding: 13px 17px; margin-top: 14px; display: flex; align-items: center; gap: 14px; }
+  .concert-icon { font-size: 22px; flex-shrink: 0; }
+  .concert-name { font-family: 'Playfair Display', serif; font-size: 15px; font-style: italic; }
+  .concert-sub { font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.1em; color: #999; margin-top: 3px; }
+
+  /* TRANSPORT */
+  .transport { display: flex; align-items: center; gap: 9px; font-family: 'Space Mono', monospace; font-size: 9.5px; color: var(--muted); letter-spacing: 0.07em; margin-top: 12px; padding: 8px 11px; border: 1px dashed var(--aged); }
+
+  /* BOOKS */
+  .section-wrap { margin-top: 64px; padding-top: 44px; border-top: 2px solid var(--ink); }
+  .sec-title { font-family: 'Playfair Display', serif; font-size: 30px; margin-bottom: 5px; }
+  .sec-sub { font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; margin-bottom: 30px; }
+  .books-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .bk { border: 1px solid var(--aged); padding: 15px; background: white; position: relative; }
+  .bk::before { content: ''; position: absolute; top:0; left:0; width:4px; height:100%; }
+  .bk.hist::before { background: var(--gold); }
+  .bk.lit::before { background: var(--accent); }
+  .bk.easy::before { background: var(--jade); }
+  .bk-genre { font-family: 'Space Mono', monospace; font-size: 7.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+  .bk-title { font-family: 'Playfair Display', serif; font-size: 14.5px; font-weight: 700; line-height: 1.3; margin-bottom: 3px; }
+  .bk-author { font-size: 10.5px; color: var(--muted); margin-bottom: 7px; }
+  .bk-desc { font-size: 11.5px; line-height: 1.65; color: #5a4a35; font-weight: 300; }
+
+  /* TIPS */
+  .tips-grid { margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--aged); border: 1px solid var(--aged); }
+  .tip { background: var(--paper); padding: 18px; }
+  .tip-icon { font-size: 18px; margin-bottom: 9px; display: block; }
+  .tip-title { font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+  .tip-text { font-size: 11.5px; line-height: 1.7; font-weight: 300; }
+
+  footer { margin-top: 60px; padding-top: 28px; border-top: 1px solid var(--aged); display: flex; justify-content: space-between; align-items: center; }
+  .ft { font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; }
+  .fs { font-family: 'Playfair Display', serif; font-size: 11px; font-style: italic; color: var(--muted); }
+
+  @media (max-width: 620px) {
+    /* Layout */
+    .page { padding: 24px 16px; }
+
+    /* Header */
+    .header-top { flex-direction: column; gap: 16px; }
+    .stamp-cluster { flex-direction: row; align-items: center; gap: 12px; }
+    .passport-stamp { width: 60px; height: 60px; font-size: 6px; transform: rotate(-8deg); }
+    .passport-stamp .yr { font-size: 11px; }
+    .title-block { padding-right: 0; }
+    h1 { font-size: 34px; }
+    .eyebrow { font-size: 8px; letter-spacing: 0.18em; }
+    .subtitle { font-size: 12px; }
+    .header-meta { gap: 14px; }
+    .meta-item { font-size: 8.5px; }
+    .meta-item strong { font-size: 12px; }
+
+    /* Route bar */
+    .route-bar { font-size: 9px; padding: 12px 14px; gap: 0; }
+    .rc { padding: 0 2px; }
+    .ra { padding: 0 4px; }
+
+    /* City divider */
+    .city-divider { margin: 32px 0 4px; }
+    .city-label { font-size: 11px; }
+
+    /* Day blocks */
+    .day-block { grid-template-columns: 52px 1fr; }
+    .day-label { padding: 20px 16px 20px 0; }
+    .dn { font-size: 24px; }
+    .dd { font-size: 7.5px; }
+    .dot { right: -4.5px; width: 8px; height: 8px; top: 26px; }
+    .day-content { padding: 20px 0 20px 16px; }
+    .day-header { gap: 7px; margin-bottom: 14px; }
+    .day-city { font-size: 18px; }
+    .tag { font-size: 7px; padding: 2px 5px; }
+
+    /* Activities */
+    .acts { gap: 10px; }
+    .act { gap: 10px; font-size: 13px; }
+    .act-time { width: 38px; font-size: 7.5px; }
+    .act-body .note { font-size: 11px; }
+
+    /* History cards */
+    .hist-card { margin-left: 0; padding: 10px 12px; }
+    .hist-title { font-size: 7.5px; }
+    .hist-body { font-size: 11.5px; }
+    .hist-link { font-size: 7.5px; padding: 2px 6px; }
+
+    /* Strips */
+    .strip { font-size: 11px; padding: 9px 12px; }
+    .strip strong { font-size: 7.5px; }
+
+    /* Concert banner */
+    .concert { padding: 11px 14px; gap: 10px; }
+    .concert-name { font-size: 13px; }
+    .concert-icon { font-size: 18px; }
+
+    /* Transport */
+    .transport { font-size: 8.5px; padding: 7px 10px; }
+
+    /* Books */
+    .books-grid { grid-template-columns: 1fr; gap: 12px; }
+    .bk { padding: 14px; }
+    .bk-title { font-size: 13.5px; }
+    .bk-desc { font-size: 11px; }
+
+    /* Tips */
+    .tips-grid { grid-template-columns: 1fr; }
+    .tip { padding: 14px; }
+    .tip-title { font-size: 8px; }
+    .tip-text { font-size: 11px; }
+
+    /* Footer */
+    footer { flex-direction: column; gap: 8px; align-items: flex-start; }
+    .ft { font-size: 7.5px; }
+    .fs { font-size: 10px; }
+
+    /* Section */
+    .sec-title { font-size: 24px; }
+    .sec-sub { font-size: 7.5px; }
+  }
+
+  /* Mobile sticky nav */
+  .mobile-nav {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    padding: 10px 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+  }
+  .mobile-nav::-webkit-scrollbar { display: none; }
+  .mobile-nav a {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: #aaa;
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid #444;
+    border-radius: 2px;
+    margin-right: 6px;
+    transition: all 0.15s;
+  }
+  .mobile-nav a:hover, .mobile-nav a:active { background: var(--accent); color: white; border-color: var(--accent); }
+  @media (max-width: 620px) {
+    .mobile-nav { display: block; }
+  }
+  @media (max-width: 380px) {
+    h1 { font-size: 28px; }
+    .day-block { grid-template-columns: 44px 1fr; }
+    .dn { font-size: 20px; }
+    .act { font-size: 12px; }
+    .act-time { width: 32px; font-size: 7px; }
+  }
+</style>
+</head>
+<body>
+<div class="mobile-nav">
+    <a href="#day1">D1 抵达KL</a>
+    <a href="#day2">D2 KL文化</a>
+    <a href="#day3">D3 怡保</a>
+    <a href="#day4">D4 槟城遗迹</a>
+    <a href="#day5">D5 槟城爵士</a>
+    <a href="#day6">D6 →亚庇</a>
+    <a href="#day7">D7 亚庇文化</a>
+    <a href="#day8">D8 萤火虫</a>
+    <a href="#day9">D9 →悉尼</a>
+  </div>
+
+  <div class="page">
+
+  <header>
+    <div class="header-top">
+      <div class="title-block">
+        <p class="eyebrow">Final Itinerary · 最终版行程手册 v4</p>
+        <h1>马来西亚<br><em>文化苦旅</em></h1>
+        <p class="subtitle">吉隆坡 · 怡保 · 槟城 · 亚庇 · 九日 · 附历史简介与参考书目</p>
+      </div>
+      <div class="stamp-cluster">
+        <div class="passport-stamp"><span class="yr">2026</span>MALAYSIA<br>五月<br>MAY</div>
+        <div class="stamp-final">FINAL v5</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-item"><strong>出发</strong>5月16日（周六）</div>
+      <div class="meta-item"><strong>返回</strong>5月24日（周日）</div>
+      <div class="meta-item"><strong>天数</strong>9天8晚</div>
+      <div class="meta-item"><strong>城市</strong>KL · IPH · PEN · BKI</div>
+      <div class="meta-item"><strong>主题</strong>遗迹 · 唱片 · 书店 · 爵士 · 文学</div>
+    </div>
+  </header>
+
+  <div class="route-bar">
+    <span class="rc">悉尼 SYD</span><span class="ra">→</span>
+    <span class="rc hi">吉隆坡 KUL</span><span class="ra">→</span>
+    <span class="rc hi">怡保 IPH</span><span class="ra">→</span>
+    <span class="rc hi">槟城 PEN</span><span class="ra">→</span>
+    <span class="rc hi">亚庇 BKI</span><span class="ra">→</span>
+    <span class="rc">吉隆坡 KUL</span><span class="ra">→</span>
+    <span class="rc">悉尼 SYD</span>
+  </div>
+
+  <!-- ══ KL ══ -->
+  <div class="city-divider"><div class="city-divider-line"></div><span class="city-label">吉隆坡 Kuala Lumpur — 2天</span><div class="city-divider-line"></div></div>
+
+  <!-- DAY 1 -->
+  <div class="day-block newcity" id="day1">
+    <div class="day-label"><span class="dn">01</span><span class="dd">5/16<br>周六</span><div class="dot"></div></div>
+    <div class="day-content">
+      <div class="day-header"><span class="day-city">抵达吉隆坡</span><span class="tag t-transit">入境</span><span class="tag t-food">夜市</span></div>
+      <ul class="acts">
+        <li class="act"><span class="act-time">17:00</span><span class="act-body"><strong>KLIA 入境</strong><span class="note">提前填写 Malaysia Digital Arrival Card（MDAC），护照余期需6个月以上</span></span></li>
+        <li class="act"><span class="act-time">19:00</span><span class="act-body"><strong>入住 AC Hotel，出门觅食</strong><span class="note">酒店位于秋杰（Chow Kit）附近——KL历史最悠久的街区之一</span></span></li>
+        <li class="act"><span class="act-time">晚上</span><span class="act-body"><strong>周杰伦经常去的海鲜店</strong><span class="note">到了向酒店前台确认具体餐厅名字和位置</span></span></li>
+        <li class="act"><span class="act-time">饭后</span><span class="act-body"><strong>秋杰夜市 Chow Kit Market</strong><span class="note">KL最原汁原味的夜间市集，步行可达，印尼、非洲移民文化混杂，烟火气十足</span></span></li>
+      </ul>
+      <div class="hist-card">
+        <div class="hist-card-header">
+          <span class="hist-icon">📜</span>
+          <span class="hist-title">秋杰 Chow Kit — 历史简介</span>
+          <span class="hist-toggle">▼</span>
+        </div>
+        <div class="hist-body">
+          <p>秋杰得名于19世纪锡矿大亨及议员陆秋杰（Loke Chow Kit），是吉隆坡历史最悠久的商业区之一，曾是华人聚集的中南区。1969年五一三种族暴乱的重灾区。20世纪末随着大量印尼移民涌入，转变为东南亚文化多元的劳工社区。2020年入选《纽约时报》全球52个最值得去的地方第20位。</p>
+        </div>
+        <div class="hist-links">
+          <a class="hist-link" href="https://zh.wikipedia.org/zh-cn/%E7%A7%8B%E6%9D%B0" target="_blank">Wikipedia · 秋杰</a>
+        </div>
+      </div>
+      <div class="transport">✈ 悉尼→吉隆坡，约8.5h直飞（马航/AirAsia）· KLIA Ekspres+MRT到市区约45分钟</div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-block special" id="day2">
+    <div class="day-label"><span class="dn">02</span><span class="dd">5/17<br>周日</span><div class="dot"></div></div>
+    <div class="day-content">
+      <div class="day-header"><span class="day-city">吉隆坡</span><span class="tag t-culture">遗迹</span><span class="tag t-vinyl">唱片</span><span class="tag t-book">书店</span><span class="tag t-music">演出夜</span></div>
+      <ul class="acts">
+        <li class="act"><span class="act-time">08:00</span><span class="act-body"><strong>黑风洞 Batu Caves</strong><span class="note">早去避人潮，272级彩色台阶、42米金色湿婆神像，免费入场</span></span></li>
+      </ul>
+      <div class="hist-card">
+        <div class="hist-card-header"><span class="hist-icon">📜</span><span class="hist-title">黑风洞 — 历史简介</span><span class="hist-toggle">▼</span></div>
+        <div class="hist-body">
+          <p>石灰岩地质形成于4亿年前。1878年美国博物学家William Hornaday记录此地。1891年泰米尔印度商人K. Thamboosamy Pillai受洞口形似湿婆神战矛（vel）启发，在此建立穆鲁甘神庙。1892年起每年举办大宝森节（Thaipusam），信徒以穿刺身体的方式表达虔诚，现已吸引百万朝圣者。这里是印度境外最重要的印度教圣地之一，也是马来西亚泰米尔裔社群的精神核心。</p>
+        </div>
+        <div class="hist-links">
+          <a class="hist-link" href="https://en.wikipedia.org/wiki/Batu_Caves" target="_blank">Wikipedia · Batu Caves</a>
+          <a class="hist-link" href="https://www.britannica.com/place/Batu-Caves" target="_blank">Britannica</a>
+        </div>
+      </div>
+      <ul class="acts" style="margin-top:10px;">
+        <li class="act"><span class="act-time">10:30</span><span class="act-body"><strong>Masjid Jamek 苏丹阿都沙末清真寺</strong><span class="note">1909年建于两河交汇处，莫卧儿-摩尔风格，KL最古老清真寺，周五不开放</span></span></li>
+      </ul>
+      <div class="hist-card">
+        <div class="hist-card-header"><span class="hist-icon">📜</span><span class="hist-title">Masjid Jamek — 历史简介</span><span class="hist-toggle">▼</span></div>
+        <div class="hist-body">
+          <p>建于1909年，由英国建筑师Arthur Benison Hubback设计，融合莫卧儿、摩尔、印度伊斯兰风格。选址于甲洞河与巴生河交汇处——此处正是吉隆坡的诞生地，也曾是马来人墓地。建造费用由雪兰莪苏丹、英国殖民政府与当地穆斯林社群共同出资，耗资约37,000马币。曾是KL主清真寺，直至1965年国家清真寺落成。二战期间曾遭日军轰炸。</p>
+        </div>
+        <div class="hist-links">
+          <a class="hist-link" href="https://en.wikipedia.org/wiki/Jamek_Mosque" target="_blank">Wikipedia · Jamek Mosque</a>
+          <a class="hist-link" href="https://www.abhubback.com/masjidjamekkualalumpur" target="_blank">建筑师Hubback档案</a>
+        </div>
+      </div>
+      <ul class="acts" style="margin-top:10px;">
+        <li class="act"><span class="act-time">12:30</span><span class="act-body"><strong>茨厂街 + Sri Mahamariamman 印度神庙</strong><span class="note">华人老街与印度庙同在，三种文明十分钟内全收。午饭：肉骨茶或猪杂粥</span></span></li>
+        <li class="act"><span class="act-time">14:00</span><span class="act-body"><strong>伊斯兰艺术博物馆 IAMM</strong><span class="note">东南亚最大伊斯兰艺术博物馆，12个常设展厅，成人RM20，9:30am–6pm开放。需2–3小时</span></span></li>
+      </ul>
+      <div class="hist-card">
+        <div class="hist-card-header"><span class="hist-icon">📜</span><span class="hist-title">伊斯兰艺术博物馆 IAMM — 历史简介</span><span class="hist-toggle">▼</span></div>
+        <div class="hist-body">
+          <p>1998年12月开幕，馆藏逾7000件伊斯兰世界艺术珍品，涵盖从西非到东南亚的古兰经手稿、奥斯曼帝国陶瓷、莫卧儿珠宝、伊斯兰建筑模型。建筑本身以五个穹顶为核心，穹顶内壁镶嵌精细几何图案，是伊斯兰建筑美学的实物展示。馆内19世纪奥斯曼厅原汁原味保留原有装饰，被誉为"比巴黎阿拉伯世界研究所更令人信服"。</p>
+        </div>
+        <div class="hist-links">
+          <a class="hist-link" href="https://iamm.org.my" target="_blank">官方网站</a>
+          <a class="hist-link" href="https://www.klook.com/destination/p50053411-islamic-arts-museum-malaysia/" target="_blank">Klook 参观指南</a>
+        </div>
+      </div>
+      <ul class="acts" style="margin-top:10px;">
+        <li class="act"><span class="act-time">17:30</span><span class="act-body"><strong>Zhongshan Building 文化楼</strong><span class="note">KL地下文化生态缩影，Jalan Rotan</span></span></li>
+        <li class="act"><span class="act-time">17:30</span><span class="act-body"><strong>Tandang Store 唱片店 + Tintabudi 书店</strong><span class="note">同楼80–82B号，另类唱片、人文书店，留1.5小时</span></span></li>
+        <li class="act"><span class="act-time">途中</span><span class="act-body"><strong>Basement Records 唱片店</strong><span class="note">Bukit Bintang，朋克/硬核/卡带，2003年起，演出前顺路</span></span></li>
+      </ul>
+      <div class="concert">
+        <span class="concert-icon">🎸</span>
+        <div><div class="concert-name">deca joins 演出</div><div class="concert-sub">9 Jalan Lumut · 确认场地 · 提前到场</div></div>
+      </div>
+      <div class="strip strip-food"><strong>今日必吃</strong>肉骨茶（BKT清汤派）早餐 · 茨厂街豆腐花 · Roti Canai + Teh Tarik</div>
+    </div>
+  </div>
+
+  <!-- ══ IPOH ══ -->
+  <div class="city-divider"><div class="city-divider-line"></div><span class="city-label">怡保 Ipoh — 1天（《流俗地》文学地图）</span><div class="city-divider-line"></div></div>
+
+  <!-- DAY 3 -->
+  <div class="day-block newcity" id="day3">
+    <div class="day-label"><span class="dn">03</span><span class="dd">5/18<br>周一</span><div class="dot"></div></div>
+    <div class="day-content">
+      <div class="day-header"><span class="day-city">KL → 怡保</span><span class="tag t-transit">火车</span><span class="tag t-lit">文学地图</span><span class="tag t-food">美食城</span></div>
+      <ul class="acts">
+        <li class="act"><span class="act-time">08:55</span><span class="act-body"><strong>ETS 火车 KL Sentral → 怡保</strong><span class="note">约2小时，RM 35–55，KTM官网 ktmb.com.my 提前购票</span></span></li>
+        <li class="act"><span class="act-time">11:30</span><span class="act-body"><strong>新源隆茶室 Sin Yoon Loong</strong><span class="note">《流俗地》书中真实出现的茶室，旧街场坝罗区，芽菜鸡 + 怡保白咖啡 + 怡保河粉</span></span></li>
+      </ul>
+      <div class="hist-card">
+        <div class="hist-card-header"><span class="hist-icon">📚</span><span class="hist-title">《流俗地》怡保文学地图</span><span class="hist-toggle">▼</span></div>
+        <div class="hist-body">
+          <p>黎紫书（1971年生，怡保人）的长篇小说《流俗地》以"锡都"怡保为背景，书中大量场景对应真实地址：<strong>休罗街</strong>（现Jalan Sultan Iskandar，怡保最古老街道，以英国驻扎官Hugh Low命名）；<strong>二奶巷</strong>（旧街场，据传为锡矿富商姚德胜置妻妾之所）；<strong>楼上楼</strong>（近打河畔平民公寓群，书中主要场景）；<strong>三保洞、南天洞</strong>（五兵路石灰岩洞窟寺庙群，书中开篇描述）。小说时间跨度从1960年代至2018年大选，是了解马来西亚华人百年生活史的最佳文学入口。</p>
+        </div>
+        <div class="hist-links">
+          <a class="hist-link" href="https://book.douban.com/subject/35430425/" target="_blank">豆瓣《流俗地》</a>
+          <a class="hist-link" href="https://archive.ncafroc.org.tw/novel/paper/4028b7828fc95ede0190c8ce5ef87d21" target="_blank">学术论文：地方与记忆</a>
+          <a class="hist-link" href="https://www.chinawriter.com.cn/n1/2025/0424/c404030-40467245.html" target="_blank">中国作家网评论</a>
+        </div>
+      </div>
+      <ul class="acts" style="margin-top:10px;">
+        <li class="act"><span class="act-time">13:00</span><span class="act-body"><strong>休罗街 Jalan Sultan Iskandar</strong><span class="note">书中最古老街道，骑楼林立，感受殖民时代底层华人生活的物质遗存</span></span></li>
+        <li class="act"><span class="act-time">13:30</span><span class="act-body"><strong>二奶巷 + 棺材街</strong><span class="note">旧街场小巷，书中市井场景的原型，步行可达</span></span></li>
+        <li class="act"><span class="act-time">14:00</span><span class="act-body"><strong>楼上楼原型区域</strong><span class="note">近打河畔平民区，书中银霞一家居住之处</span></span></li>
+        <li class="act"><span class="act-time">15:00</span><span class="act-body"><strong>南天洞 / 三保洞</strong><span class="note">书中开篇洞窟寺庙，五兵路沿线，打车约10分钟，石灰岩山洞中的华人寺庙</span></span></li>
+        <li class="act"><span class="act-time">17:00</span><span class="act-body"><strong>旧街场骑楼 + 壁画街</strong><span class="note">傍晚光线最美，买蛋挞带上火车</span></span></li>
+        <li class="act"><span class="act-time">18:35</span><span class="act-body"><strong>Komuter Utara → Butterworth</strong><span class="note">约2小时，抵达后坐渡轮过海到乔治市，约10分钟，RM2</span></span></li>
+      </ul>
+      <div class="strip strip-food"><strong>今日必吃</strong>怡保白咖啡（发源地）· 芽菜鸡 Bean Sprout Chicken · 怡保河粉 Hor Fun · 蛋挞</div>
+      <div class="transport">🚄 KL Sentral→Ipoh 约2h · Ipoh→Butterworth Komuter Utara约2h · 全程无需飞</div>
+    </div>
+  </div>
+
+  <!-- ══ PENANG ══ -->
+  <div class="city-divider"><div class="city-divider-line"></div><span class="city-label">槟城 Penang — 3天（文化苦旅核心）</span><div class="city-divider-line"></div></div>
+
+  <!-- DAY 4 -->
+  <div class="day-block newcity" id="day4">
+    <div class="day-label"><span class="dn">04</span><span class="dd">5/19<br>周二</span><div class="dot"></div></div>
+    <div class="day-content">
+      <div class="day-header"><span class="day-city">槟城 · 遗迹日</span><span class="tag t-culture">文化遗迹</span><span class="tag t-book">书店</span></div>
+      <ul class="acts">
+        <li class="act"><span class="act-time">上午</span><span class="act-body"><strong>UNESCO 历史街区漫游</strong><span class="note">乔治市骑楼老街，英殖、华人、印度、马来四种文明在同一条街层叠共存</span></span></li>
+        <li class="act"><span class="act-time">上午</span><span class="act-body"><strong>邱公司 Khoo Kongsi</strong><span class="note">东南亚最宏伟的华人宗族祠堂，RM15，9am开门</span></span></li>
+      </ul>
+      <div class="hist-card">
+        <div class="hist-card-header"><span class="hist-icon">📜</span><span class="hist-title">邱公司 Khoo Kongsi — 历史简介</span><span class="hist-toggle">▼</span></div>
+        <div class="hist-body">
+          <p>邱公司全称"龙山堂邱公司"，是马来西亚规模最大的福建华人宗族祠堂。邱氏先祖来自福建省厦门海沧新安村，17世纪起陆续移民槟城。1835年族人正式成立公司（clan association），1851年建立宗祠。初建版本据说因神明怪罪其宏伟程度堪比皇宫而遭雷火焚毁（1901年），重建版1906年落成，依然精工雕梁，气势恢宏。1867年槟城种族暴动（Penang Riots）期间，邱公司所在的大炮广场正是冲突中心。二战日军占领期间曾受损，1958年大规模修缮。今日祠堂建筑群包含宗庙、戏台、行政楼及族人排屋，形成完整历史聚落。</p>
+        </div>
+        <div class="hist-links">
+          <a class="hist-link" href="https://www.khookongsi.com.my/history/" target="_blank">官方历史页面</a>
+          <a class="hist-link" href="https://en.wikipedia.org/wiki/Khoo_Kongsi" target="_blank">Wikipedia</a>
+          <a class="hist-link" href="https://www.penangmonthly.com/a-short-history-of-the-khoo-kongsi-1/" target="_blank">Penang Monthly 深度文章</a>
+        </div>
+      </div>
+      <ul class="acts" style="margin-top:10px;">
+        <li class="act"><span class="act-time">中午</span><span class="act-body"><strong>亚美尼亚街 · 多族宗教群</strong><span class="note">观音庙、Sri Mahamariamman印度庙、清真寺，百米内共存，是乔治市多元文化的精华截面</span></span></li>
+        <li class="act"><span class="act-time">下午</span><span class="act-body"><strong>Gerakbudaya 书店</strong><span class="note">Jalan Masjid Kapitan Keling，专做东南亚文学、本地独立出版，黎紫书、张贵兴的书可能在此</span></span></li>
+        <li class="act"><span class="act-time">下午</span><span class="act-body"><strong>Areca Books</strong><span class="note">Lebuh Pantai，专注槟城历史遗产的出版社兼书店，选题与本次旅行高度重合</span></span></li>
+        <li class="act"><span class="act-time">傍晚</span><span class="act-body"><strong>蓝屋 Cheong Fatt Tze Mansion</strong><span class="note">19世纪华商首富张弼士宅邸，蓝色外墙极壮观，可预约内部导览</span></span></li>
+        <li class="act"><span class="act-time">晚上</span><span class="act-body"><strong>Gurney Drive 夜市</strong><span class="note">槟城最有名的露天夜市，各族小吃汇聚，必去</span></span></li>
+      </ul>
+      <div class="hist-card">
+        <div class="hist-card-header"><span class="hist-icon">📜</span><span class="hist-title">乔治市 George Town UNESCO遗址 — 历史简介</span><span class="hist-toggle">▼</span></div>
+        <div class="hist-body">
+          <p>1786年英国东印度公司法兰西斯·莱特船长在此建立贸易据点，开放自由贸易吸引华人、印度人、马来人、阿拉伯人涌入。乔治市由此形成东南亚罕见的多元族裔自治聚落——各族在同一街区保留独立的宗教场所、语言、建筑风格，却在日常贸易中深度交融。2008年与马六甲一起被列入UNESCO世界文化遗产。骑楼建筑（shophouse）是殖民时代华人移民将中国南方建筑与英国殖民规划融合的独特产物。</p>
+        </div>
+        <div class="hist-links">
+          <a class="hist-link" href="https://en.wikipedia.org/wiki/George_Town,_Penang" target="_blank">Wikipedia · George Town</a>
+          <a class="hist-link" href="https://whc.unesco.org/en/list/1223/" target="_blank">UNESCO 遗产档案</a>
+        </div>
+      </div>
+      <div class="strip strip-food"><strong>今日必吃</strong>Asam Laksa亚参叻沙（酸辣鱼汤，槟城灵魂）· 槟城炒粿条（猪油炒）· Gurney Drive夜市扫摊</div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-block" id="day5">
+    <div class="day-label"><span class="dn">05</span><span class="dd">5/20<br>周三</span><div class="dot"></div></div>
+    <div class="day-content">
+      <div class="day-header"><span class="day-city">槟城 · 爵士夜</span><span class="tag t-culture">文化</span><span class="tag t-jazz">爵士</span></div>
+      <ul class="acts">
+        <li class="act"><span class="act-time">早晨</span><span class="act-body"><strong>乔治市早晨漫步</strong><span class="note">早上人少光线好，最适合拍骑楼和壁画，街头椰浆饭摊吃早餐</span></span></li>
+        <li class="act"><span class="act-time">上午</span><span class="act-body"><strong>槟榔山 Penang Hill</strong><span class="note">缆车上山约10分钟，山顶清凉，俯瞰全岛。也可徒步5.5km上山</span></span></li>
+      </ul>
+      <div class="hist-card">
+        <div class="hist-card-header"><span class="hist-icon">📜</span><span class="hist-title">槟榔山 Penang Hill — 历史简介</span><span class="hist-toggle">▼</span></div>
+        <div class="hist-body">
+          <p>槟榔山（海拔833米）自1788年起成为英国殖民者的避暑胜地，山顶建有殖民时期别墅、教堂和总督府遗址。1923年开通的登山缆车是马来西亚最早的登山缆车之一。山顶保留着热带山地原始雨林生态，有多种马来西亚特有鸟类和植物，2011年被列为世界遗产缓冲区。山顶也是观察槟城整岛轮廓与海峡日落的最佳位置。</p>
+        </div>
+        <div class="hist-links">
+          <a class="hist-link" href="https://en.wikipedia.org/wiki/Penang_Hill" target="_blank">Wikipedia · Penang Hill</a>
+        </div>
+      </div>
+      <ul class="acts" style="margin-top:10px;">
+        <li class="act"><span class="act-time">下午</span><span class="act-body"><strong>Penang Bookisland</strong><span class="note">123 Jalan Timah，周三至周日11am–7pm，新晋独立书店，主打本土叙事与东南亚独立出版</span></span></li>
+        <li class="act"><span class="act-time">下午</span><span class="act-body"><strong>Gerakbudaya Lebuh Pantai 分店</strong><span class="note">非虚构书目为主，与历史、社会议题相关，两家书店风格互补</span></span></li>
+        <li class="act"><span class="act-time">傍晚</span><span class="act-body"><strong>ChinaHouse 建筑群漫游</strong><span class="note">三栋骑楼打通，咖啡馆、画廊、酒吧融为一体，Lebuh Victoria</span></span></li>
+        <li class="act"><span class="act-time">晚上</span><span class="act-body"><strong>The Canteen at ChinaHouse · 爵士现场</strong><span class="note">几乎每晚都有演出，无需预约，消费约RM30–50</span></span></li>
+      </ul>
+      <div class="hist-card">
+        <div class="hist-card-header"><span class="hist-icon">📜</span><span class="hist-title">ChinaHouse — 历史简介</span><span class="hist-toggle">▼</span></div>
+        <div class="hist-body">
+          <p>ChinaHouse由三栋19世纪骑楼改建而成，建筑面积达8000平方英尺，是乔治市最大的文化综合体之一。其中The Canteen是槟城现场音乐场景的核心场所，每晚演出涵盖爵士、民谣、蓝调。建筑本身保留了殖民时代木制梁柱、水磨石地板和彩色瓷砖，是乔治市骑楼改造的代表案例。</p>
+        </div>
+        <div class="hist-links">
+          <a class="hist-link" href="https://chinahouse.com.my" target="_blank">ChinaHouse 官网</a>
+        </div>
+      </div>
+      <div class="strip strip-food"><strong>今日必吃</strong>槟城虾面 Prawn Mee · Cendol 煎蕊刨冰 · ChinaHouse蛋糕配酒</div>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-block" id="day6">
+    <div class="day-label"><span class="dn">06</span><span class="dd">5/21<br>周四</span><div class="dot"></div></div>
+    <div class="day-content">
+      <div class="day-header"><span class="day-city">槟城 → 亚庇</span><span class="tag t-transit">飞行日</span></div>
+      <ul class="acts">
+        <li class="act"><span class="act-time">07:00</span><span class="act-body"><strong>退房，打车去槟城国际机场</strong><span class="note">8:10起飞，提前1小时到机场，Grab约20–30分钟</span></span></li>
+        <li class="act"><span class="act-time">08:10</span><span class="act-body"><strong>✈ PEN → BKI 起飞</strong><span class="note">AirAsia/Firefly直飞约2h50m</span></span></li>
+        <li class="act"><span class="act-time">11:00</span><span class="act-body"><strong>抵达亚庇，Holiday Inn 入住放行李</strong></span></li>
+        <li class="act"><span class="act-time">12:00</span><span class="act-body"><strong>午饭：沙巴面 + 沙巴咖啡</strong><span class="note">找一家本地茶餐室坐下来，感受亚庇的节奏</span></span></li>
+        <li class="act"><span class="act-time">13:30</span><span class="act-body"><strong>沙巴博物馆 Sabah Museum</strong><span class="note">婆罗洲原住民文化——卡达山族、杜顺族，约2小时。逢周五不开放，周四没问题</span></span></li>
+        <li class="act"><span class="act-time">15:30</span><span class="act-body"><strong>菲律宾市集 Filipino Market</strong><span class="note">珍珠、手工艺品、海鲜一锅端，亚庇最接地气的市场</span></span></li>
+        <li class="act"><span class="act-time">17:00</span><span class="act-body"><strong>丹绒亚路海滩 Tanjung Aru Beach</strong><span class="note">亚庇最佳日落观赏点，橙红天空配南海，招牌景色</span></span></li>
+        <li class="act"><span class="act-time">19:00</span><span class="act-body"><strong>KK Waterfront 海鲜大排档</strong><span class="note">Lemon Butter Prawn、奶油螃蟹、沙巴虾</span></span></li>
+      </ul>
+      <div class="strip strip-food"><strong>今日必吃</strong>早上最后一顿槟城 · 到亚庇直奔KK Waterfront海鲜夜市</div>
+      <div class="transport">✈ PEN→BKI 直飞约2h50m · AirAsia/Firefly每天多班</div>
+    </div>
+  </div>
+
+  <!-- ══ KK ══ -->
+  <div class="city-divider"><div class="city-divider-line"></div><span class="city-label">亚庇 Kota Kinabalu — 2天</span><div class="city-divider-line"></div></div>
+
+  <!-- DAY 7 -->
+  <div class="day-block newcity" id="day7">
+    <div class="day-label"><span class="dn">07</span><span class="dd">5/22<br>周五</span><div class="dot"></div></div>
+    <div class="day-content">
+      <div class="day-header"><span class="day-city">亚庇 · 萤火虫准备</span><span class="tag t-culture">文化</span><span class="tag t-nature">红树林</span></div>
+      <ul class="acts">
+        <li class="act"><span class="act-time">09:00</span><span class="act-body"><strong>早餐 + 加雅街 Gaya Street 漫步</strong><span class="note">亚庇最有活力的街道，骑楼商铺、本地咖啡馆、小手工艺品，随意逛</span></span></li>
+        <li class="act"><span class="act-time">10:00</span><span class="act-body"><strong>艾金森钟楼 Atkinson Clock Tower</strong><span class="note">1905年建，亚庇现存最古老的建筑，为纪念第一任驻扎长官Francis George Atkinson而建</span></span></li>
+        <li class="act"><span class="act-time">10:30</span><span class="act-body"><strong>水上清真寺 Masjid Bandaraya 外观</strong><span class="note">建于海面上，亚庇最具代表性的建筑地标，拍照最佳</span></span></li>
+        <li class="act"><span class="act-time">12:00</span><span class="act-body"><strong>午饭：中央市场附近小吃</strong><span class="note">最后一顿正式午饭，海鲜或沙巴本地菜</span></span></li>
+        <li class="act"><span class="act-time">13:30</span><span class="act-body"><strong>🌿 萤火虫红树林团出发</strong><span class="note">从Holiday Inn出发，约1.5–2小时车程至Klias/Kawa Kawa红树林基地</span></span></li>
+        <li class="act"><span class="act-time">15:30</span><span class="act-body"><strong>抵达基地，享用茶点</strong></span></li>
+        <li class="act"><span class="act-time">16:00</span><span class="act-body"><strong>红树林游船 · 寻找长鼻猴</strong><span class="note">平底船穿越红树林，傍晚是长鼻猴觅食高峰期，全程坐船无需下水</span></span></li>
+        <li class="act"><span class="act-time">17:30</span><span class="act-body"><strong>河边看日落</strong></span></li>
+        <li class="act"><span class="act-time">18:00</span><span class="act-body"><strong>当地晚餐（团餐）</strong></span></li>
+        <li class="act"><span class="act-time">19:00</span><span class="act-body"><strong>🌟 萤火虫观赏</strong><span class="note">坐小船进入红树林，成千上万萤火虫同步闪烁，婆罗洲最奇幻自然体验</span></span></li>
+        <li class="act"><span class="act-time">20:00</span><span class="act-body"><strong>返程出发</strong></span></li>
+        <li class="act"><span class="act-time">22:00</span><span class="act-body"><strong>回到亚庇酒店</strong></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DAY 8 -->
+  <div class="day-block nature" id="day8">
+    <div class="day-label"><span class="dn">08</span><span class="dd">5/23<br>周六</span><div class="dot"></div></div>
+    <div class="day-content">
+      <div class="day-header"><span class="day-city">亚庇 → KL</span><span class="tag t-transit">回程</span><span class="tag t-food">伴手礼</span></div>
+      <ul class="acts">
+        <li class="act"><span class="act-time">09:00</span><span class="act-body"><strong>悠闲早餐</strong><span class="note">昨晚回来很晚，今天慢慢来</span></span></li>
+        <li class="act"><span class="act-time">10:00</span><span class="act-body"><strong>中央市场 + 买伴手礼</strong><span class="note">沙巴咖啡、珍珠、干海产、土著手工艺品，注意航空限制不能带太多液体</span></span></li>
+        <li class="act"><span class="act-time">12:00</span><span class="act-body"><strong>最后一顿亚庇午饭</strong><span class="note">就在市区随便找一家，沙巴面或海鲜炒饭</span></span></li>
+        <li class="act"><span class="act-time">13:30</span><span class="act-body"><strong>退房，打车去亚庇机场</strong><span class="note">机场约20分钟车程，4:50起飞，提前2小时到</span></span></li>
+        <li class="act"><span class="act-time">16:50</span><span class="act-body"><strong>✈ BKI → KUL 起飞</strong><span class="note">约1.5小时</span></span></li>
+        <li class="act"><span class="act-time">19:20</span><span class="act-body"><strong>抵达KLIA，办理入住</strong><span class="note">KLIA附近酒店过夜，备次日早班机回悉尼</span></span></li>
+      </ul>
+      <div class="strip strip-food"><strong>今日提示</strong>KLIA机场内餐厅水准不差，晚上可以在机场随便吃一顿，省力气明天早起</div>
+      <div class="transport">✈ BKI 16:50 → KUL 19:20 · AirAsia · 约1.5h</div>
+    </div>
+  </div>
+
+  <!-- DAY 9 -->
+  <div class="day-block" id="day9">
+    <div class="day-label"><span class="dn">09</span><span class="dd">5/24<br>周日</span><div class="dot"></div></div>
+    <div class="day-content">
+      <div class="day-header"><span class="day-city">KL → 悉尼</span><span class="tag t-transit">回程</span></div>
+      <ul class="acts">
+        <li class="act"><span class="act-time">早上</span><span class="act-body"><strong>KLIA候机</strong><span class="note">最后一顿Nasi Lemak就在机场吃</span></span></li>
+        <li class="act"><span class="act-time">09:15</span><span class="act-body"><strong>KUL → SYD</strong><span class="note">约8–9小时，傍晚抵达悉尼</span></span></li>
+      </ul>
+      <div class="transport">✈ 回程：BKI→KUL→SYD · 建议买联程票避免转机风险</div>
+    </div>
+  </div>
+
+  <!-- ══ BOOKS ══ -->
+  <div class="section-wrap">
+    <h2 class="sec-title">出发前书单</h2>
+    <p class="sec-sub">Reading List · 文化苦旅行前阅读</p>
+    <div class="books-grid">
+      <div class="bk hist">
+        <div class="bk-genre">历史 · 移民史</div>
+        <div class="bk-title">南洋华人简史</div>
+        <div class="bk-author">王赓武</div>
+        <div class="bk-desc">研究东南亚华人史最重要的学者，本人即马来西亚华人。看邱公司之前读，理解那段移民历史会深很多。</div>
+      </div>
+      <div class="bk lit">
+        <div class="bk-genre">华文文学 · 当代怡保槟城</div>
+        <div class="bk-title">流俗地</div>
+        <div class="bk-author">黎紫书</div>
+        <div class="bk-desc">以怡保"锡都"为背景的长篇，书中地址对应真实街道。去怡保前读完，漫步休罗街和二奶巷时会有附体感。Gerakbudaya书店有售。</div>
+      </div>
+      <div class="bk lit">
+        <div class="bk-genre">文学 · 身份认同</div>
+        <div class="bk-title">Among the White Moon Faces</div>
+        <div class="bk-author">林玉玲 Shirley Geok-lin Lim</div>
+        <div class="bk-desc">马来西亚华裔女作家英文回忆录，槟城背景，写在两种文化之间成长与漂移。到乔治市前读最应景。</div>
+      </div>
+      <div class="bk lit">
+        <div class="bk-genre">文学 · 婆罗洲</div>
+        <div class="bk-title">猴杯 / 群象</div>
+        <div class="bk-author">张贵兴</div>
+        <div class="bk-desc">马来西亚华文文学顶峰，写婆罗洲雨林与华人移民史。去亚庇前读，懂婆罗洲的底色和野性。</div>
+      </div>
+      <div class="bk hist">
+        <div class="bk-genre">历史 · 殖民与现代</div>
+        <div class="bk-title">瑰宝 A Many-Splendoured Thing</div>
+        <div class="bk-author">韩素音</div>
+        <div class="bk-desc">在马来亚成长的欧亚混血作家，写华人与殖民地的交叉故事，理解多元族裔马来西亚的经典入口。</div>
+      </div>
+      <div class="bk easy">
+        <div class="bk-genre">轻松读 · 美食文化</div>
+        <div class="bk-title">蔡澜马来西亚饮食散文</div>
+        <div class="bk-author">蔡澜</div>
+        <div class="bk-desc">随便找一篇，边看边流口水边订餐厅。怡保白咖啡他一定写过。出发前最快乐的阅读，也是最好的预热。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TIPS ══ -->
+  <div class="tips-grid">
+    <div class="tip">
+      <span class="tip-icon">📋</span>
+      <div class="tip-title">签证 / 入境</div>
+      <div class="tip-text">中国护照免签30天，须提前填写 <strong>MDAC</strong> 电子到达卡，护照余期需6个月以上。</div>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">🚄</span>
+      <div class="tip-title">KL → 怡保 → 槟城</div>
+      <div class="tip-text">KTM官网 <strong>ktmb.com.my</strong> 提前购票。注意怡保→槟城搜"Butterworth"而非"Penang"，到站后坐渡轮RM2过海。</div>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">🎷</span>
+      <div class="tip-title">爵士场地</div>
+      <div class="tip-text">槟城 <strong>The Canteen</strong> 无cover charge，每晚有演出。KL的 <strong>No Black Tie</strong> 需提前预约，有cover charge约RM45–60。</div>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">🌟</span>
+      <div class="tip-title">萤火虫之旅</div>
+      <div class="tip-text">下午1:30出发，约晚上10点回亚庇。大雨可能影响萤火虫。提前在 Klook 或联系当地旅行社预订，需要提前确认5/22当天有团。</div>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">✈</span>
+      <div class="tip-title">机票策略</div>
+      <div class="tip-text">槟城→亚庇 AirAsia 直飞。回程亚庇→KL→悉尼建议买<strong>联程票</strong>。现在距出发约4周，尽快买。</div>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">🌡</span>
+      <div class="tip-title">天气 / 装备</div>
+      <div class="tip-text">5月高温潮湿约32°C。进清真寺需遮肩盖腿，备一件轻薄长袖。萤火虫夜游带防蚊液。防晒必备。</div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="ft">文化苦旅 · 马来西亚 2026 · 最终版 v5</span>
+    <span class="fs">旅行是一种阅读，也是一种告别</span>
+  </footer>
+
+</div>
+</body>
+</html>
